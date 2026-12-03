@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">MahaFocusStudy</string>
+    <string name="focus_guard_desc">MahaFocusStudy Focus Mode चालू रहने पर अन्य डिस्ट्रैक्टिंग ऐप्स को बंद करके आपको मोटिवेशन के साथ पढ़ाई पर वापस लाता है।</string>
+</resources>
