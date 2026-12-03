@@ -1,0 +1,42 @@
+name: Build MahaFocusStudy APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrange Android Folders
+        run: |
+          mkdir -p gradle/wrapper app/src/main/java/com/mahafocusstudy/app \
+            app/src/main/res/layout app/src/main/res/values \
+            app/src/main/res/xml app/src/main/res/mipmap-xxxhdpi
+          mv gradle-wrapper.properties gradle/wrapper/
+          mv app_build.gradle.kts app/build.gradle.kts
+          mv proguard-rules.pro app/
+          mv AndroidManifest.xml app/src/main/
+          mv MainActivity.kt FocusForegroundService.kt FocusGuardAccessibilityService.kt app/src/main/java/com/mahafocusstudy/app/
+          mv activity_main.xml app/src/main/res/layout/
+          mv strings.xml themes.xml app/src/main/res/values/
+          mv focus_accessibility_config.xml app/src/main/res/xml/
+          cp ic_launcher.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          mv ic_launcher.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.6.0
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk MahaFocusStudy.apk
+      - uses: upload-artifact@v4
+        with:
+          name: MahaFocusStudy-APK
+          path: MahaFocusStudy.apk
+          
